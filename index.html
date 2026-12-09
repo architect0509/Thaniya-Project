@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Thaniya Project | 웹 2D 게임 엔진 Thaniya Engine · 게임 스튜디오">
 <meta name="twitter:description" content="꿈과 환상의 세계로 당신을 인도합니다. Thaniya Project는 설치 없이 브라우저에서 맵 제작부터 C# 스크립트, 플레이 테스트까지 이어지는 2D 게임 엔진 Thaniya Engine을 만들고 있습니다.">
 <meta name="twitter:image" content="https://thaniya.co.kr/assets/og-thumbnail.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://thaniya.co.kr/#org", "name": "Thaniya Project", "alternateName": ["타니아", "Thaniya"], "url": "https://thaniya.co.kr/", "logo": "https://thaniya.co.kr/assets/icon-512.png", "image": "https://thaniya.co.kr/assets/og-thumbnail.png", "description": "꿈과 환상의 세계로 당신을 인도합니다. Thaniya Project는 설치 없이 브라우저에서 맵 제작부터 C# 스크립트, 플레이 테스트까지 이어지는 2D 게임 엔진 Thaniya Engine을 만들고 있습니다.", "sameAs": ["https://www.youtube.com/channel/UCGUEUHQdwnfu-GfiYZxQLxw"]}, {"@type": "WebSite", "@id": "https://thaniya.co.kr/#website", "url": "https://thaniya.co.kr/", "name": "Thaniya Project", "inLanguage": "ko-KR", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "SoftwareApplication", "name": "Thaniya Engine", "url": "https://architect0509.github.io/Thaniya-Engine/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "softwareVersion": "v11.08-01 (beta)", "description": "던전 맵을 그리고 C# 스크립트와 비주얼 스크립트로 직접 움직여 보는 웹 2D 게임 엔진", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "SoftwareApplication", "name": "Thaniya SoundLab", "url": "https://architect0509.github.io/Thaniya-SoundLab/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser", "description": "흥얼거린 멜로디를 음표로 바꾸고 반주와 비트를 더해 곡으로 만드는 웹 음악 스튜디오", "publisher": {"@id": "https://thaniya.co.kr/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://thaniya.co.kr/#org", "name": "Thaniya Project", "alternateName": ["타니아", "Thaniya"], "url": "https://thaniya.co.kr/", "logo": "https://thaniya.co.kr/assets/icon-512.png", "image": "https://thaniya.co.kr/assets/og-thumbnail.png", "description": "꿈과 환상의 세계로 당신을 인도합니다. Thaniya Project는 설치 없이 브라우저에서 맵 제작부터 C# 스크립트, 플레이 테스트까지 이어지는 2D 게임 엔진 Thaniya Engine을 만들고 있습니다.", "sameAs": ["https://www.youtube.com/channel/UCGUEUHQdwnfu-GfiYZxQLxw"]}, {"@type": "WebSite", "@id": "https://thaniya.co.kr/#website", "url": "https://thaniya.co.kr/", "name": "Thaniya Project", "inLanguage": "ko-KR", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "SoftwareApplication", "name": "Thaniya Engine", "url": "https://architect0509.github.io/Thaniya-Engine/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "softwareVersion": "v11.08-01 (beta)", "description": "던전 맵을 그리고 C# 스크립트와 비주얼 스크립트로 직접 움직여 보는 웹 2D 게임 엔진", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "SoftwareApplication", "name": "Thaniya SoundLab", "url": "https://architect0509.github.io/Thaniya-SoundLab/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser", "description": "흥얼거린 멜로디를 음표로 바꾸고 반주와 비트를 더해 곡으로 만드는 웹 음악 스튜디오", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "SoftwareApplication", "name": "Thaniya-animation", "url": "https://architect0509.github.io/Thaniya-Animation/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser", "description": "어니언 스킨 · 레이어 · 펜 필압으로 프레임 애니메이션을 그리고 GIF · MP4로 저장하는 웹 애니메이션 스튜디오", "publisher": {"@id": "https://thaniya.co.kr/#org"}}, {"@type": "WebSite", "name": "Thaniya Asset Store", "url": "https://architect0509.github.io/Thaniya-Engine-AssetStore/", "description": "Thaniya Engine용 픽셀 타일 · 3D 모델 · 배경음악 · 효과음을 무료로 받는 에셋 스토어", "publisher": {"@id": "https://thaniya.co.kr/#org"}}]}</script>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,20 +196,21 @@ h1.wordmark .line2 {
 .tile:hover .face, .tile:focus-visible .face { border-color: rgba(245, 185, 11, 0.5); box-shadow: 0 36px 70px -26px rgba(0, 0, 0, .95), 0 0 50px -12px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .16); }
 .tile:hover .face::after { opacity: 1; }
 .face { container-type: inline-size; }
-/* 2x2 grid, centered as one block; sizes use cqw (relative to the folder face) so icon + name scale together */
+/* 3x3 grid, centered as one block; sizes use cqw (relative to the folder face) so icon + name scale together */
 .mini {
-  width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto;
-  gap: 6cqw 8cqw; align-content: center; justify-items: center;
+  width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto;
+  gap: 4cqw 3cqw; align-content: center; justify-items: center;
 }
-.slot { display: flex; flex-direction: column; align-items: center; gap: 2cqw; width: 100%; min-width: 0; }
-.slot .ic { display: block; width: 26cqw; height: 26cqw; border-radius: 24%; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .7); }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; width: 100%; min-width: 0; }
+.slot .ic { display: block; width: 19cqw; height: 19cqw; border-radius: 24%; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .7); }
 .slot.ghost .ic { box-shadow: none; border: 1.5px dashed rgba(244, 238, 221, 0.16); background: rgba(244, 238, 221, 0.025); }
 .slot .nm {
-  display: block; width: 100%; min-height: 1.3em; font-size: 5cqw; line-height: 1.3; font-weight: 500; text-align: center;
+  display: block; width: 100%; min-height: 1.3em; font-size: 3.3cqw; letter-spacing: -.01em; line-height: 1.3; font-weight: 500; text-align: center;
   color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .tile:hover .slot:not(.ghost) .ic { animation: bob 1.4s ease-in-out infinite; }
-.tile:hover .slot:nth-child(2) .ic { animation-delay: .18s; }
+.tile:hover .slot:nth-child(3n+2) .ic { animation-delay: .18s; }
+.tile:hover .slot:nth-child(3n) .ic { animation-delay: .36s; }
 @keyframes bob { 50% { transform: translateY(-4px); } }
 .badge {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -845,12 +846,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       ]
     },
     tools: {
-      title: "도구", sub: "설치 없이 브라우저에서 바로 쓰는 도구", meta: "앱 4개", soon: false,
+      title: "도구", sub: "설치 없이 브라우저에서 바로 쓰는 도구", meta: "앱 6개", soon: false,
       apps: [
         { name: "Meow-PDF", desc: "PDF 글자를 원래 글꼴로 고치고, 합치고, 변환하는 무료 PDF 편집기", url: "https://www.meow-pdf.com/", host: "meow-pdf.com", icon: ICONS.meow },
         { name: "Pixel-meow", desc: "프레임 애니메이션과 레이어를 지원하는 웹 픽셀아트 스튜디오", url: "https://architect0509.github.io/Pixel-meow/", host: "architect0509.github.io/Pixel-meow", icon: ICONS.pixel },
         { name: "Thaniya Engine", beta: true, desc: "던전 맵을 그리고 C# 스크립트나 비주얼 스크립트로 직접 움직여 보는 2D 게임 엔진. C# 학습 레슨도 함께 들어 있어요", url: "https://architect0509.github.io/Thaniya-Engine/", host: "architect0509.github.io/Thaniya-Engine", icon: ICONS.engine },
-        { name: "Thaniya SoundLab", desc: "흥얼거린 멜로디를 음표로 바꾸고 반주와 비트를 더해 곡으로 만드는 웹 음악 스튜디오", url: "https://architect0509.github.io/Thaniya-SoundLab/", host: "architect0509.github.io/Thaniya-SoundLab", icon: "assets/thaniya-soundlab.png" }
+        { name: "Thaniya SoundLab", desc: "흥얼거린 멜로디를 음표로 바꾸고 반주와 비트를 더해 곡으로 만드는 웹 음악 스튜디오", url: "https://architect0509.github.io/Thaniya-SoundLab/", host: "architect0509.github.io/Thaniya-SoundLab", icon: "assets/thaniya-soundlab.png" },
+        { name: "Thaniya-animation", desc: "어니언 스킨 · 레이어 · 펜 필압으로 프레임 애니메이션을 그리고 GIF · MP4로 저장하는 웹 애니메이션 스튜디오", url: "https://architect0509.github.io/Thaniya-Animation/", host: "architect0509.github.io/Thaniya-Animation", icon: "assets/program-thaniya-animation.webp" },
+        { name: "Thaniya Asset Store", short: "Asset Store", desc: "Thaniya Engine용 32×32 픽셀 타일 · 오브젝트, 로우폴리 3D 모델, 배경음악 · 효과음을 미리 보고 무료로 받는 에셋 스토어", url: "https://architect0509.github.io/Thaniya-Engine-AssetStore/", host: "architect0509.github.io/Thaniya-Engine-AssetStore", icon: "assets/program-asset-store.webp" }
       ]
     }
   };
@@ -989,9 +992,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   Object.keys(FOLDERS).forEach(function (key) {
     var f = FOLDERS[key];
     var slots = "";
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 9; i++) {
       var a = f.apps[i];
-      slots += a ? '<span class="slot"><img class="ic" src="' + a.icon + '" alt=""><span class="nm">' + a.name + "</span></span>"
+      slots += a ? '<span class="slot"><img class="ic" src="' + a.icon + '" alt=""><span class="nm">' + (a.short || a.name) + "</span></span>"
                  : '<span class="slot ghost"><span class="ic"></span><span class="nm"></span></span>';
     }
     var btn = document.createElement("button");
