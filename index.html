@@ -225,7 +225,7 @@ h1.wordmark .line2 {
 .overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .scrim { position: absolute; inset: 0; background: rgba(6, 5, 3, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .sheet {
-  position: relative; width: 100%; max-width: 560px; max-height: 100%; overflow: auto;
+  position: relative; width: 100%; max-width: 880px; max-height: 100%; overflow: auto;
   padding: 28px; border-radius: 34px; background: linear-gradient(160deg, #1f1a0e, var(--panel) 60%);
   border: 1px solid var(--line);
   box-shadow: 0 50px 100px -30px #000, 0 0 80px -30px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .1);
@@ -240,16 +240,18 @@ h1.wordmark .line2 {
 .x:hover { background: rgba(245, 185, 11, 0.2); transform: rotate(90deg); }
 .x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .x svg { width: 16px; height: 16px; }
-.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 24px; }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+@media (max-width: 760px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .apps { grid-template-columns: minmax(0, 1fr); } }
 .app {
   display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 22px; text-decoration: none; min-width: 0;
   background: rgba(244, 238, 221, 0.04); border: 1px solid var(--line-soft);
   transition: transform .25s var(--ease), border-color .25s, background .25s;
 }
 .app:hover, .app:focus-visible { transform: translateY(-4px); border-color: rgba(245, 185, 11, 0.5); background: rgba(245, 185, 11, 0.08); }
-.app img { width: 72px; height: 72px; border-radius: 22%; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8); transition: transform .3s var(--ease); }
+.app img { width: 60px; height: 60px; border-radius: 22%; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8); transition: transform .3s var(--ease); }
 .app:hover img { transform: scale(1.06) rotate(-3deg); }
-.app b { font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.app b { font-size: 16px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .app b svg { width: 16px; height: 16px; color: var(--gold); flex: none; transition: transform .25s var(--ease); }
 .app:hover b svg { transform: translate(3px, -3px); }
 .app p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
@@ -664,7 +666,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="pg" aria-roledescription="carousel">
         <div class="pg-track" id="pg-track" tabindex="0" aria-label="프로그램 슬라이드, 좌우 화살표 키로 넘길 수 있어요">
 
-          <article class="pg-slide" style="--accent:245,185,11" aria-roledescription="slide" aria-label="1 / 4, Thaniya Engine">
+          <article class="pg-slide" style="--accent:245,185,11" aria-roledescription="slide" aria-label="1 / 5, Thaniya Engine">
             <div class="pg-shot">
               <div class="pg-win">
                 <div class="pg-bar" aria-hidden="true"><i></i><i></i><i></i><span>architect0509.github.io/Thaniya-Engine</span></div>
@@ -689,7 +691,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             </div>
           </article>
 
-          <article class="pg-slide" style="--accent:255,207,63" aria-roledescription="slide" aria-label="2 / 4, Meow-PDF">
+          <article class="pg-slide" style="--accent:255,207,63" aria-roledescription="slide" aria-label="2 / 5, Meow-PDF">
             <div class="pg-shot">
               <div class="pg-win">
                 <div class="pg-bar" aria-hidden="true"><i></i><i></i><i></i><span>meow-pdf.com</span></div>
@@ -713,7 +715,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             </div>
           </article>
 
-          <article class="pg-slide" style="--accent:122,167,255" aria-roledescription="slide" aria-label="3 / 4, Thaniya SoundLab">
+          <article class="pg-slide" style="--accent:122,167,255" aria-roledescription="slide" aria-label="3 / 5, Thaniya SoundLab">
             <div class="pg-shot">
               <div class="pg-win">
                 <div class="pg-bar" aria-hidden="true"><i></i><i></i><i></i><span>architect0509.github.io/Thaniya-SoundLab</span></div>
@@ -737,7 +739,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             </div>
           </article>
 
-          <article class="pg-slide" style="--accent:255,143,163" aria-roledescription="slide" aria-label="4 / 4, Pixel-meow">
+          <article class="pg-slide" style="--accent:255,143,163" aria-roledescription="slide" aria-label="4 / 5, Pixel-meow">
             <div class="pg-shot">
               <div class="pg-win">
                 <div class="pg-bar" aria-hidden="true"><i></i><i></i><i></i><span>architect0509.github.io/Pixel-meow</span></div>
@@ -761,11 +763,35 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             </div>
           </article>
 
+          <article class="pg-slide" style="--accent:219,190,67" aria-roledescription="slide" aria-label="5 / 5, Thaniya-animation">
+            <div class="pg-shot">
+              <div class="pg-win">
+                <div class="pg-bar" aria-hidden="true"><i></i><i></i><i></i><span>architect0509.github.io/Thaniya-Animation</span></div>
+                <img src="assets/program-animation.webp" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" alt="Thaniya-animation 편집 화면: 공 튀기기 장면, 왼쪽 프레임 목록과 파트, 아래 레이어별 셀 미리보기 타임라인">
+              </div>
+            </div>
+            <div class="pg-info">
+              <div class="pg-id">
+                <img class="pg-ic" src="assets/program-thaniya-animation.webp" width="52" height="52" alt="">
+                <div><span class="pg-kind">05 · ANIMATION</span><h3>Thaniya-animation</h3></div>
+              </div>
+              <p class="pg-tag">그리고 넘겨 보는 <em>웹 프레임 애니메이션</em> 스튜디오</p>
+              <ul class="pg-feat">
+                <li><b>어니언 스킨 · 타임라인</b>앞뒤 프레임을 비춰 보며 그리고, 레이어별 셀 미리보기로 한눈에 확인</li>
+                <li><b>레이어 · 펜 필압</b>러프 · 선화 · 색칠을 나눠 그리고, 펜 태블릿 누르는 힘으로 굵기 조절</li>
+                <li><b>마이페이지 · GIF · MP4</b>작품은 이 브라우저에 보관, GIF · MP4 · PNG · 스프라이트 시트로 내보내기</li>
+              </ul>
+              <div class="pg-cta">
+                <a class="btn solid" href="https://architect0509.github.io/Thaniya-Animation/" target="_blank" rel="noopener noreferrer">Thaniya-animation 열기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+              </div>
+            </div>
+          </article>
+
         </div>
         <div class="pg-nav">
           <div class="pg-tabs" id="pg-tabs" aria-label="프로그램 바로 가기"></div>
           <div class="pg-arrows">
-            <span class="pg-count" aria-live="polite"><b id="pg-cur">01</b> / <span id="pg-total">04</span></span>
+            <span class="pg-count" aria-live="polite"><b id="pg-cur">01</b> / <span id="pg-total">05</span></span>
             <button class="pg-arrow" type="button" id="pg-prev" aria-label="이전 프로그램"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
             <button class="pg-arrow" type="button" id="pg-next" aria-label="다음 프로그램"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
           </div>
