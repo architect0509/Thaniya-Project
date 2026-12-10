@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 작업 허브 | Thaniya Project</title>
+<meta name="description" content="Pixel-meow · Thaniya Animation · Thaniya Engine · Thaniya SoundLab에서 만든 작업물을 한곳에서 폴더로 관리합니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
+<script src="thaniya-root.js"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#0a0907;--ink-2:#12100b;--panel:#17140d;--panel-2:#1d1a12;
+  --gold:#f5b90b;--gold-hi:#ffd566;--text:#f4eedd;--muted:#a69d86;--dim:#6f6754;
+  --line:rgba(245,185,11,.18);--line-soft:rgba(244,238,221,.09);--line-2:rgba(244,238,221,.16);
+  --font-display:"Unbounded","Arial Black","Helvetica Neue",sans-serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.9,.25,1.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--ink);color:var(--text);font:15px/1.6 var(--font-body);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 12% -10%,rgba(255,95,162,.10),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(138,125,255,.11),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(38,208,168,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* 머리글 */
+.top{position:sticky;top:0;z-index:30;background:rgba(10,9,7,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line-soft)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 14px var(--font-display);letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:8px}
+.brand small{font:500 11px var(--font-mono);color:var(--gold);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--line);border-radius:99px}
+.top .sp{flex:1}
+.top .lb{white-space:nowrap}
+@media (max-width:700px){.top .btn .lb{display:none}}
+.dl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:34px 0 0;padding:20px 22px;border-radius:20px;border:1px solid var(--line-soft);background:linear-gradient(120deg,rgba(255,95,162,.10),rgba(138,125,255,.10) 50%,rgba(38,208,168,.08))}
+.dl .mk{width:54px;height:54px;border-radius:16px;background:conic-gradient(from 210deg,#ff5fa2,#f7c23c,#26d0a8,#8a7dff,#ff5fa2);display:grid;place-items:center;flex:none;box-shadow:0 10px 26px rgba(138,125,255,.3)}
+.dl .mk b{width:30px;height:30px;border-radius:10px;background:var(--ink);display:grid;place-items:center;font:800 15px var(--font-display)}
+.dl .tx{flex:1;min-width:220px}.dl h3{margin:0 0 3px;font:700 16px var(--font-display)}.dl p{margin:0;color:var(--muted);font-size:13px}
+.sync{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.sync .st{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border-radius:10px;border:1px solid var(--line-2);background:rgba(244,238,221,.04);font-size:13px;font-weight:700;white-space:nowrap;transition:border-color .15s,background .15s,transform .15s,filter .15s}
+.btn:hover{border-color:rgba(244,238,221,.34);background:rgba(244,238,221,.07)}
+.btn.gold{border-color:transparent;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1b1300;box-shadow:0 6px 20px rgba(245,185,11,.22)}
+.btn.gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.sm{height:30px;padding:0 11px;font-size:12px;border-radius:8px}
+.btn.app{border-color:transparent;background:linear-gradient(135deg,var(--a),var(--b));color:#15110a}
+.btn.app:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+
+/* 제목 */
+.hero{padding:44px 0 26px}
+.eyebrow{margin:0;font:500 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:8px 0 8px;font:800 clamp(28px,4.2vw,46px)/1.1 var(--font-display);letter-spacing:-.025em}
+.hero h1 span{background:linear-gradient(90deg,#ff5fa2,#f7c23c 35%,#26d0a8 68%,#8a7dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:720px;color:var(--muted);font-size:14.5px}
+
+/* 루트: 프로그램 폴더 */
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-bottom:12px}
+@media (max-width:1060px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.apps{grid-template-columns:1fr;gap:18px}}
+.pf{position:relative;display:block;aspect-ratio:1.18;perspective:900px;outline-offset:6px}
+.pf .back{position:absolute;inset:14px 0 0;border-radius:6px 18px 18px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 70%,#000),color-mix(in srgb,var(--b) 55%,#000));box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.pf .back::before{content:"";position:absolute;left:0;top:-14px;width:42%;height:18px;border-radius:12px 14px 0 0;background:color-mix(in srgb,var(--a) 70%,#000)}
+.pf .papers{position:absolute;left:9%;right:9%;top:22px;bottom:30%;transition:transform .45s var(--ease)}
+.pf .papers i{position:absolute;inset:0;border-radius:8px;background:#efe9da center/cover no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .45s var(--ease)}
+.pf .papers i:nth-child(1){transform:rotate(-5deg) translate(-6%,4%)}
+.pf .papers i:nth-child(2){transform:rotate(4deg) translate(5%,2%)}
+.pf .papers i:nth-child(3){transform:rotate(-1deg)}
+.pf .papers i.px{image-rendering:pixelated;background-size:contain;background-color:#1f1b24}
+.pf .papers i.blank{background:linear-gradient(#f4eee0,#e7dfcb);}
+.pf .papers i.blank::after{content:"";position:absolute;inset:18% 14% auto;height:46%;background:repeating-linear-gradient(transparent 0 9px,rgba(0,0,0,.09) 9px 10px)}
+.pf .front{position:absolute;left:0;right:0;bottom:0;height:68%;border-radius:14px 14px 18px 18px;padding:16px 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(155deg,var(--a),var(--b));color:#15110a;transform-origin:50% 100%;transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+  box-shadow:0 -1px 0 rgba(255,255,255,.45) inset,0 14px 30px rgba(0,0,0,.35)}
+.pf .front::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 45%);pointer-events:none}
+.pf .front::after{content:"";position:absolute;inset:auto 0 0;height:40%;border-radius:0 0 18px 18px;background:linear-gradient(0deg,rgba(0,0,0,.14),transparent);pointer-events:none}
+.pf:hover .front,.pf:focus-visible .front{transform:rotateX(-22deg);box-shadow:0 -1px 0 rgba(255,255,255,.45) inset,0 26px 40px rgba(0,0,0,.45)}
+.pf:hover .papers{transform:translateY(-16px)}
+.pf:hover .papers i:nth-child(1){transform:rotate(-9deg) translate(-12%,2%)}
+.pf:hover .papers i:nth-child(2){transform:rotate(8deg) translate(11%,0)}
+.pf .ic{position:absolute;right:16px;top:-26px;width:62px;height:62px;border-radius:17px;background:#111 center/cover;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.55);z-index:2}
+.pf .nm{position:relative;font:800 clamp(15px,1.6vw,19px)/1.15 var(--font-display);letter-spacing:-.02em}
+.pf .kd{position:relative;font-size:12px;font-weight:700;opacity:.72;margin-top:3px}
+.pf .stats{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pf .stats span{font:600 11px var(--font-mono);padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.16)}
+.appq{display:flex;gap:6px;margin-top:12px}
+.appq .btn{flex:1;padding:0 8px}
+
+/* 최근 작업 */
+.sec{margin:42px 0 14px;display:flex;align-items:baseline;gap:12px}
+.sec h2{margin:0;font:700 17px var(--font-display);letter-spacing:-.01em}
+.sec small{color:var(--muted);font-size:12.5px}
+
+/* 앱 안: 머리 띠 */
+.band{position:relative;margin-top:26px;border-radius:22px;padding:22px 22px 18px;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 26%,var(--panel)),color-mix(in srgb,var(--b) 18%,var(--panel)));border:1px solid color-mix(in srgb,var(--a) 34%,transparent)}
+.band::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 40%,transparent),transparent 70%);pointer-events:none}
+.band .row{position:relative;z-index:1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.band .ic{width:58px;height:58px;border-radius:16px;background:#111 center/cover;box-shadow:0 8px 20px rgba(0,0,0,.4);flex:none}
+.band h1{margin:0;font:800 clamp(20px,2.6vw,28px)/1.15 var(--font-display);letter-spacing:-.02em}
+.band .kd{color:var(--muted);font-size:13px}
+.band .ttl{flex:1;min-width:200px}
+.crumbs{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-top:16px;padding:5px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid var(--line-soft)}
+.cr{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:8px;border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;max-width:240px}
+.cr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr:hover{background:rgba(244,238,221,.07);color:var(--text)}
+.cr.cur{color:var(--text);cursor:default;background:none}
+.cr .dot{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,var(--a),var(--b))}
+.crs{color:var(--dim)}
+.cr.drop,.dir.drop{outline:2px solid var(--a);outline-offset:1px;background:color-mix(in srgb,var(--a) 16%,transparent)}
+.tools{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* 폴더 · 작업물 */
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.dir{position:relative;display:flex;align-items:center;gap:12px;height:60px;padding:0 8px 0 14px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(244,238,221,.03);cursor:pointer;transition:border-color .15s,background .15s,transform .15s;min-width:0;text-align:left;width:100%}
+.dir:hover{border-color:color-mix(in srgb,var(--a) 50%,transparent);background:rgba(244,238,221,.05);transform:translateY(-1px)}
+.fi{position:relative;width:34px;height:26px;margin-top:5px;flex:none;border-radius:3px 7px 7px 7px;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.fi::before{content:"";position:absolute;left:0;top:-5px;width:14px;height:7px;border-radius:3px 3px 0 0;background:var(--a)}
+.fi::after{content:"";position:absolute;inset:auto 0 0;height:18px;border-radius:3px 3px 7px 7px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.12))}
+.dir .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.dir .nm b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dir .nm small{font-size:11.5px;color:var(--muted)}
+.dir .mo{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;flex:none}
+.dir .mo:hover{background:rgba(244,238,221,.08);color:var(--text)}
+.dir.new{border-style:dashed;justify-content:center;color:var(--muted);font-weight:700;font-size:13px;gap:7px}
+.dir.new:hover{color:var(--text)}
+.dir.pend::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(245,185,11,.2)}
+
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.it{position:relative;display:flex;flex-direction:column;border-radius:13px;border:1px solid var(--line-soft);background:var(--ink-2);overflow:hidden;transition:border-color .15s,transform .15s}
+.it:hover{border-color:color-mix(in srgb,var(--a) 50%,transparent);transform:translateY(-2px)}
+.it.drag{opacity:.45}
+.it .th{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:#0f0e0b center/cover no-repeat;overflow:hidden}
+.it .th img{width:100%;height:100%;object-fit:cover}
+.it .th img.px{object-fit:contain;image-rendering:pixelated;width:84%;height:84%}
+.it .th .ph{font:800 28px var(--font-display);color:color-mix(in srgb,var(--a) 50%,transparent)}
+.it .tag{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;background:rgba(10,9,7,.72);font:600 10.5px var(--font-mono);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.it .tag b{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b))}
+.it .bd{padding:9px 10px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.it .bd b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .bd small{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .bd small.d{color:var(--dim)}
+.it .ac{display:flex;gap:5px;margin-top:8px}
+.it .ac .btn{flex:1;height:28px;padding:0 8px;font-size:11.5px;border-radius:8px}
+.it .ac .btn.sq{flex:none;width:28px;padding:0}
+.it .mv{position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(10,9,7,.66);display:grid;place-items:center;opacity:0;transition:opacity .15s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.it:hover .mv,.it .mv:focus-visible{opacity:1}
+@media (hover:none){.it .mv{opacity:.9}}
+
+.empty{grid-column:1/-1;padding:40px 18px;border:1px dashed var(--line-2);border-radius:16px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.empty .btn{margin-top:14px}
+
+/* 처음 · 안내 */
+.intro{margin:6px 0 0;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(245,185,11,.08),rgba(245,185,11,.02));display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.intro .tx{flex:1;min-width:240px}
+.intro h2{margin:0 0 6px;font:700 18px var(--font-display)}
+.intro p{margin:0;color:var(--muted);font-size:13.5px}
+.note{margin:34px 0 60px;padding:16px 18px;border-radius:14px;border:1px solid var(--line-soft);color:var(--muted);font-size:12.5px;line-height:1.7}
+.note b{color:var(--text)}
+.note code{font:12px var(--font-mono);color:var(--gold-hi)}
+
+/* 적용 안 된 변경 */
+.pending{position:fixed;left:50%;bottom:20px;z-index:40;transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;padding:9px 9px 9px 18px;border-radius:14px;background:#211d14;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55);transition:transform .25s var(--ease);font-size:13px;max-width:calc(100vw - 20px)}
+.pending.on{transform:translate(-50%,0);visibility:visible}
+.pending:not(.on){visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
+.pending b{color:var(--gold-hi)}
+
+/* 팝업 */
+.pop{position:fixed;z-index:60;min-width:200px;max-width:min(320px,calc(100vw - 16px));max-height:min(60vh,420px);overflow:auto;padding:5px;border-radius:12px;background:#221e15;border:1px solid var(--line-2);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.pop h4{margin:4px 9px 6px;font-size:11.5px;color:var(--muted)}
+.pop button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:13px}
+.pop button:hover{background:rgba(244,238,221,.08)}
+.pop button.dg{color:#ff8a7a}
+.pop button:disabled{opacity:.4;cursor:default}
+.pop button .f{width:15px;height:11px;border-radius:2px 3px 3px 3px;background:linear-gradient(160deg,var(--a),var(--b));flex:none}
+.pop hr{border:0;border-top:1px solid var(--line-soft);margin:4px 6px}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg{width:min(400px,100%);padding:20px;border-radius:18px;background:#1b1811;border:1px solid var(--line-2);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.dlg h3{margin:0 0 4px;font:700 16px var(--font-display)}
+.dlg p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.dlg input{width:100%;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line-2);background:rgba(0,0,0,.25);color:var(--text);font:inherit;outline:0}
+.dlg input:focus{border-color:var(--gold)}
+.dlg .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.btn.danger{border-color:transparent;background:#e5484d;color:#fff}
+.toast{position:fixed;left:50%;bottom:86px;z-index:80;transform:translate(-50%,10px);padding:10px 18px;border-radius:99px;background:#f4eedd;color:#15110a;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:700px){
+  .wrap{width:calc(100% - 28px)}
+  .sync .st{display:none}
+  .brand small{display:none}
+  .hero{padding:30px 0 18px}
+  .band{padding:18px 16px 14px;border-radius:18px}
+  .tools .btn .lb{display:none}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" title="Thaniya Project 처음으로"><img src="assets/icon-192.png" alt="">Thaniya<small>Hub</small></a>
+    <span class="sp"></span>
+    <a class="btn sm" href="downloads/Thaniya-Hub.html" download="Thaniya Hub.html" title="허브를 파일 하나로 내려받아 내 컴퓨터에서 바로 열어요"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">허브 앱 받기</span></a>
+    <div class="sync"><span class="st" id="syncSt">아직 불러오지 않았어요</span>
+      <button class="btn gold sm" id="bSync" type="button" title="각 프로그램에 저장된 작업물 목록을 불러오고, 허브에서 바꾼 폴더를 적용해요"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/></svg><span>동기화</span></button></div>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<div class="pending" id="pending"><span>허브에서 바꾼 내용 <b id="pendN">0</b>개가 아직 프로그램에 적용되지 않았어요</span><button class="btn gold sm" id="bApply" type="button">지금 적용</button></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ───────── Thaniya 통합 허브 ─────────
+   모든 프로그램(Pixel-meow · Animation · Engine · SoundLab)의 작업물은 각 프로그램이
+   https://architect0509.github.io 의 브라우저 저장소에 저장하고, 그 안의 한 루트(thaniya-root)에
+   폴더 트리와 목록을 모아 둬요 (thaniya-root.js).
+   이 허브는 주소가 달라(thaniya.co.kr) 그 저장소를 직접 못 읽으므로, 동기화 버튼을 누르면
+   thaniya-root-bridge.html 을 잠깐 창으로 열어 목록을 받고 허브에서 바꾼 폴더 작업을 보내요. */
+const R=window.ThaniyaRoot,A=R.APPS,TR=R.tree;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=R.esc;
+const BRIDGE_ORIGIN=new URL(R.BRIDGE_URL).origin;
+const ICON={pixel:'assets/pixel-meow-icon.png',anim:'assets/program-thaniya-animation.webp',engine:'assets/thaniya-engine-icon.webp',sound:'assets/thaniya-soundlab.png'};
+const SK='thaniya-hub.snapshot',OK='thaniya-hub.ops';
+const I=(d,extra='')=>`<svg class="i" viewBox="0 0 24 24" ${extra}>${d}</svg>`;
+const IC={
+  folder:I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  folderPlus:I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/>'),
+  mv:I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13.5 10.5 16 13l-2.5 2.5"/>'),
+  plus:I('<path d="M12 5v14M5 12h14"/>'),
+  edit:I('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'),
+  ext:I('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  explorer:I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="2.2"/><path d="m13.6 14.6 1.9 1.9"/>'),
+  more:'<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  chev:I('<path d="m9 6 6 6-6 6"/>','style="width:14px;height:14px"'),
+  back:I('<path d="M15 6l-6 6 6 6"/>'),
+  trash:I('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  up:I('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+  sync:I('<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/>'),
+  grid:I('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
+};
+
+/* ───────── 상태 ───────── */
+let snap=null,ops=[];
+try{snap=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+try{ops=JSON.parse(localStorage.getItem(OK)||'[]')||[]}catch(e){ops=[]}
+function saveSnap(){try{localStorage.setItem(SK,JSON.stringify(snap))}catch(e){
+  /* 저장 공간이 모자라면 미리보기를 빼고 저장 */
+  try{localStorage.setItem(SK,JSON.stringify({...snap,items:snap.items.map(i=>({...i,thumb:null}))}))}catch(x){}}}
+function saveOps(){try{localStorage.setItem(OK,JSON.stringify(ops))}catch(e){}updPending()}
+/* 화면에 보이는 상태 = 마지막으로 받은 목록 + 아직 적용 안 한 변경 */
+function state(){const st={folders:(snap?snap.folders:[]).map(f=>({...f})),items:(snap?snap.items:[]).map(i=>({...i}))};ops.forEach(o=>TR.applyOp(st,o));return st}
+let ST=state();
+function addOps(list){const before=JSON.stringify(ST);list.forEach(o=>{o.t=Date.now();const probe=state();if(TR.applyOp(probe,o))ops.push(o)});saveOps();ST=state();if(JSON.stringify(ST)!==before)render();return ops.length}
+const pendDirs=()=>new Set(ops.filter(o=>o.op==='mkdir').map(o=>o.id));
+
+/* ───────── 동기화 (브리지 창) ───────── */
+let syncing=false;
+function setSyncUI(){
+  const b=$('#bSync');b.disabled=syncing;b.querySelector('svg').classList.toggle('spin',syncing);b.querySelector('span').textContent=syncing?'동기화 중…':'동기화';
+  $('#syncSt').textContent=snap?`${ago(snap.t)} 동기화 · 작업물 ${snap.items.length}개`:'아직 불러오지 않았어요';
+}
+function sync(){
+  if(syncing)return;
+  const sent=ops.slice(),id=Math.random().toString(36).slice(2);
+  /* 허브가 프로그램과 같은 주소에서 열렸다면 창 없이 바로 */
+  if(location.origin===BRIDGE_ORIGIN){syncing=true;setSyncUI();
+    R.applyOps(sent).then(()=>R.snapshot()).then(s=>done(s,sent)).catch(e=>fail(e.message||e));return}
+  const w=520,h=300,x=Math.round((screen.availWidth||innerWidth)/2-w/2+(screen.availLeft||0)),y=Math.round((screen.availHeight||innerHeight)/2-h/2+(screen.availTop||0));
+  const pw=window.open(R.BRIDGE_URL,'thaniya-root-bridge',`popup=yes,width=${w},height=${h},left=${x},top=${y}`);
+  if(!pw){toast('팝업이 막혔어요 — 주소창 오른쪽에서 이 사이트의 팝업을 허용해 주세요',4200);return}
+  syncing=true;setSyncUI();
+  let fin=false;
+  const tm=setTimeout(()=>{if(!fin){cleanup();fail('응답이 없어요. 잠시 뒤 다시 눌러 주세요')}},20000);
+  const watch=setInterval(()=>{if(pw.closed&&!fin){cleanup();fail('동기화 창이 닫혔어요')}},500);
+  function cleanup(){fin=true;clearTimeout(tm);clearInterval(watch);removeEventListener('message',on)}
+  function on(e){
+    if(e.origin!==BRIDGE_ORIGIN||e.source!==pw)return;const d=e.data||{};
+    if(d.type==='tr-hello')pw.postMessage({type:'tr-sync',id,ops:sent},BRIDGE_ORIGIN);
+    else if(d.type==='tr-snapshot'&&d.id===id){cleanup();done(d.data,sent)}
+    else if(d.type==='tr-error'&&d.id===id){cleanup();fail(d.message)}
+  }
+  addEventListener('message',on);
+}
+function done(s,sent){
+  syncing=false;
+  if(s&&Array.isArray(s.items)){snap=s;saveSnap()}
+  ops=ops.slice(sent.length);saveOps();ST=state();setSyncUI();render();
+  toast(sent.length?`변경 ${sent.length}개를 적용하고 목록을 새로 받았어요`:'목록을 새로 받았어요');
+}
+function fail(m){syncing=false;setSyncUI();toast('동기화하지 못했어요: '+m,4000)}
+$('#bSync').onclick=sync;$('#bApply').onclick=sync;
+function updPending(){$('#pendN').textContent=ops.length;$('#pending').classList.toggle('on',ops.length>0)}
+
+/* ───────── 주소 (#/앱/폴더) ───────── */
+function route(){const m=location.hash.match(/^#\/(\w+)(?:\/([\w-]+))?/);if(!m||!A[m[1]])return{app:null,folder:null};return{app:m[1],folder:m[2]||null}}
+function go(app,folder){location.hash=app?'#/'+app+(folder?'/'+folder:''):'#/'}
+addEventListener('hashchange',()=>{render();scrollTo({top:0})});
+
+/* ───────── 도구 ───────── */
+function ago(t){if(!t)return'';const d=(Date.now()-t)/1000;if(d<60)return'방금';if(d<3600)return Math.floor(d/60)+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';if(d<86400*7)return Math.floor(d/86400)+'일 전';
+  const x=new Date(t);return`${x.getFullYear()}.${x.getMonth()+1}.${x.getDate()}`}
+let tT;function toast(m,ms=2400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms)}
+const vars=k=>`--a:${A[k].a};--b:${A[k].b}`;
+const url=(k,p)=>A[k].base+p;
+const qs=o=>Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+/* 마이페이지 주소: folder=폴더 · open=작업물 편집 · new=1 이 폴더에 새로 만들기 */
+const myUrl=(k,o={})=>{const q=qs(o);return url(k,A[k].mypage)+(q?'?'+q:'')};
+const editorUrl=k=>url(k,A[k].editor);
+
+let popEl=null;function closePop(){if(popEl){popEl.remove();popEl=null}}
+function pop(anchor,html,fn,v){closePop();const m=document.createElement('div');m.className='pop';m.innerHTML=html;if(v)m.setAttribute('style',v);document.body.appendChild(m);popEl=m;
+  const r=anchor.getBoundingClientRect?anchor.getBoundingClientRect():{left:anchor.x,right:anchor.x,top:anchor.y,bottom:anchor.y},w=m.offsetWidth,h=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px';m.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px';
+  m.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;closePop();fn(b.dataset.v)}}
+document.addEventListener('pointerdown',e=>{if(popEl&&!popEl.contains(e.target)&&!e.target.closest('[data-pop]'))closePop()},true);
+addEventListener('scroll',closePop,true);
+function ask(o){return new Promise(res=>{const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form class="dlg"><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.input?'<input maxlength="60" autocomplete="off" spellcheck="false">':''}
+  <div class="ft"><button type="button" class="btn" data-x>취소</button><button type="submit" class="btn ${o.danger?'danger':'gold'}">${esc(o.ok||'확인')}</button></div></form>`;
+  document.body.appendChild(m);const inp=m.querySelector('input'),fin=v=>{m.remove();res(v)};
+  if(inp){inp.value=o.value||'';setTimeout(()=>{inp.focus();inp.select()},20)}
+  m.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp){const v=inp.value.trim();if(!v)return inp.focus();fin(v)}else fin(true)};
+  m.querySelector('[data-x]').onclick=()=>fin(null);m.onclick=e=>{if(e.target===m)fin(null)};
+  m.onkeydown=e=>{if(e.key==='Escape')fin(null)}})}
+addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+/* ───────── 그리기 ───────── */
+function thumbStyle(i){return i&&i.thumb?`background-image:url('${i.thumb.replace(/'/g,'%27')}')`:''}
+function itemCard(i,{tag=false}={}){
+  const k=i.app,px=k==='pixel';
+  return `<article class="it" style="${vars(k)}" draggable="true" data-item="${esc(i.id)}" data-app="${k}">
+    <div class="th">${i.thumb?`<img class="${px?'px':''}" src="${esc(i.thumb)}" alt="" loading="lazy" draggable="false">`:`<span class="ph">${esc((i.title||'?').trim().slice(0,1))}</span>`}
+      ${tag?`<span class="tag"><b></b>${esc(A[k].short)}</span>`:''}
+      <button class="mv" type="button" data-pop data-mv title="폴더로 옮기기">${IC.mv}</button></div>
+    <div class="bd"><b title="${esc(i.title)}">${esc(i.title)}</b><small>${esc(i.sub||A[k].kind)}</small><small class="d">${i.updated?ago(i.updated)+' 수정':''}</small>
+      <div class="ac"><a class="btn app" href="${esc(myUrl(k,{open:i.id,folder:i.folder}))}" target="_blank" rel="noopener" title="${esc(A[k].name)}에서 편집">${IC.edit}편집</a>
+        <a class="btn sq" href="${esc(myUrl(k,{folder:i.folder}))}" target="_blank" rel="noopener" title="마이페이지에서 위치 열기">${IC.explorer}</a></div></div></article>`}
+
+function renderRoot(){
+  const st=ST,has=!!snap;
+  let h=`<section class="hero"><p class="eyebrow">My Workspace</p><h1>내 작업 <span>허브</span></h1>
+    <p>Thaniya 프로그램에서 만든 작업물이 프로그램별 폴더에 모여요. 폴더를 열어 하위 폴더로 정리하고, 바로 편집하거나 새로 만들 수 있어요.</p></section>`;
+  if(!has)h+=`<div class="intro"><div class="tx"><h2>처음이신가요? 작업물을 불러와 주세요</h2><p>「불러오기」를 누르면 작은 창이 잠깐 열렸다 닫히면서, 이 브라우저에 저장된 모든 프로그램의 작업물 목록을 가져와요. 서버로는 아무것도 보내지 않아요.</p></div>
+    <button class="btn gold" type="button" onclick="sync()">${IC.sync}작업물 불러오기</button></div>`;
+  h+=`<div class="apps" style="margin-top:${has?0:26}px">`+R.ORDER.map(k=>{
+    const a=A[k],its=st.items.filter(i=>i.app===k).sort((x,y)=>(y.updated||0)-(x.updated||0)),nf=st.folders.filter(f=>f.app===k).length;
+    const p=its.slice(0,3);while(p.length<3)p.push(null);
+    return `<div><a class="pf" href="#/${k}" style="${vars(k)}" aria-label="${esc(a.name)} 폴더 열기">
+      <div class="back"></div>
+      <div class="papers">${p.reverse().map(i=>`<i class="${i&&i.thumb?(k==='pixel'?'px':''):'blank'}" style="${thumbStyle(i)}"></i>`).join('')}</div>
+      <div class="front"><span class="ic" style="background-image:url('${ICON[k]}')"></span>
+        <div class="nm">${esc(a.name)}</div><div class="kd">${esc(a.kind)}</div>
+        <div class="stats"><span>${a.unit} ${its.length}</span><span>폴더 ${nf}</span>${its[0]&&its[0].updated?`<span>${ago(its[0].updated)}</span>`:''}</div></div></a>
+      <div class="appq"><a class="btn sm app" style="${vars(k)}" href="${esc(myUrl(k,{new:1}))}" target="_blank" rel="noopener">${IC.plus}새로 만들기</a>
+        <a class="btn sm" href="${esc(myUrl(k))}" target="_blank" rel="noopener" title="${esc(a.name)} 마이페이지">${IC.grid}마이페이지</a></div></div>`}).join('')+`</div>`;
+  if(has){
+    const rec=st.items.slice().sort((x,y)=>(y.updated||0)-(x.updated||0)).slice(0,10);
+    h+=`<div class="sec"><h2>최근 작업</h2><small>모든 프로그램</small></div>`;
+    h+=rec.length?`<div class="items">${rec.map(i=>itemCard(i,{tag:true})).join('')}</div>`:`<div class="items"><div class="empty"><b>아직 작업물이 없어요</b>프로그램 폴더의 「새로 만들기」로 시작해 보세요.</div></div>`;
+  }
+  h+=`<section class="dl"><span class="mk"><b>T</b></span><div class="tx"><h3>Thaniya Hub 앱으로 받기</h3><p>파일 하나로 내려받아 내 컴퓨터에서 바로 열어요. 사이드바 · 폴더 트리 · 상세 보기가 있는 앱 화면이고, 인터넷이 없어도 마지막으로 동기화한 목록을 볼 수 있어요.</p></div>
+    <a class="btn gold" href="downloads/Thaniya-Hub.html" download="Thaniya Hub.html"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>내려받기 (HTML · 약 170KB)</a></section>`;
+  h+=note();
+  return h;
+}
+function renderApp(k,fid){
+  const st=ST,a=A[k];if(fid&&!TR.folderById(st,fid))fid=null;
+  const path=fid?TR.pathOf(st,fid):[],kids=TR.children(st,k,fid),its=TR.itemsIn(st,k,fid).sort((x,y)=>(y.updated||0)-(x.updated||0)),pd=pendDirs();
+  const here=fid?(path[path.length-1]||{}).name:a.name+' 전체';
+  let h=`<section class="band" style="${vars(k)}"><div class="row"><span class="ic" style="background-image:url('${ICON[k]}')"></span>
+    <div class="ttl"><h1>${esc(a.name)}</h1><div class="kd">${esc(a.kind)} · ${a.unit} ${st.items.filter(i=>i.app===k).length}개 · 폴더 ${st.folders.filter(f=>f.app===k).length}개</div></div>
+    <a class="btn" href="#/" title="모든 프로그램">${IC.back}<span class="lb">허브</span></a></div>
+    <nav class="crumbs" aria-label="위치"><button class="cr${path.length?'':' cur'}" data-f="" data-drop=""><i class="dot"></i><span>${esc(a.short)} 전체</span></button>${path.map((f,n)=>`<span class="crs">${IC.chev}</span><button class="cr${n===path.length-1?' cur':''}" data-f="${esc(f.id)}" data-drop="${esc(f.id)}"><span>${esc(f.name)}</span></button>`).join('')}</nav>
+    <div class="tools">
+      <a class="btn app" href="${esc(myUrl(k,{folder:fid,new:1}))}" target="_blank" rel="noopener" title="「${esc(here)}」에 새 ${a.unit} 만들기">${IC.plus}<span class="lb">여기에 새로 만들기</span></a>
+      <a class="btn" href="${esc(myUrl(k,{folder:fid}))}" target="_blank" rel="noopener" title="${esc(a.name)} 마이페이지에서 지금 이 폴더 열기">${IC.explorer}<span class="lb">마이페이지에서 이 위치 열기</span></a>
+      <a class="btn" href="${esc(editorUrl(k))}" target="_blank" rel="noopener" title="${esc(a.name)} 편집기 바로 열기">${IC.ext}<span class="lb">편집기 열기</span></a>
+      <button class="btn" type="button" data-mkdir>${IC.folderPlus}<span class="lb">새 폴더</span></button>
+    </div></section>`;
+  h+=`<div class="sec"><h2>폴더</h2><small>${kids.length?kids.length+'개 · 끌어다 놓아 옮길 수 있어요':'카드를 폴더에 끌어다 놓아 정리해요'}</small></div>`;
+  h+=`<div class="dirs" style="${vars(k)}">${kids.map(f=>{const n=TR.countDeep(st,k,f.id),s=TR.children(st,k,f.id).length;
+    return `<div class="dir${pd.has(f.id)?' pend':''}" role="button" tabindex="0" draggable="true" data-dir="${esc(f.id)}" data-drop="${esc(f.id)}"><span class="fi"></span><span class="nm"><b>${esc(f.name)}</b><small>${n?a.unit+' '+n+'개':'비어 있음'}${s?' · 폴더 '+s+'개':''}</small></span><button class="mo" type="button" data-pop data-dmenu title="폴더 메뉴">${IC.more}</button></div>`}).join('')}
+    <button class="dir new" type="button" data-mkdir>${IC.folderPlus}새 폴더</button></div>`;
+  h+=`<div class="sec"><h2>${esc(a.unit)}</h2><small>${its.length?its.length+'개':''}</small></div>`;
+  h+=`<div class="items">${its.length?its.map(i=>itemCard(i)).join(''):`<div class="empty"><b>${fid?'이 폴더는 비어 있어요':'폴더 밖에 있는 '+a.unit+'이 없어요'}</b>${snap?'다른 '+a.unit+'을 이 폴더로 끌어다 놓거나, 여기에 새로 만들어 보세요.':'먼저 「동기화」로 작업물 목록을 불러와 주세요.'}
+    <div><a class="btn app" style="${vars(k)}" href="${esc(myUrl(k,{folder:fid,new:1}))}" target="_blank" rel="noopener">${IC.plus}여기에 새로 만들기</a></div></div>`}</div>`;
+  h+=note();
+  return h;
+}
+function note(){return `<p class="note"><b>저장 위치</b> — 작업물은 각 프로그램이 이 브라우저의 저장소(<code>architect0509.github.io</code>)에 저장하고, 모든 프로그램이 한 루트(<code>thaniya-root</code>)에 폴더 트리를 함께 기록해요. 허브는 「동기화」 때 그 목록을 받아 와 보여 주고, 여기서 바꾼 폴더 정리를 되돌려 보내요.
+  웹 페이지는 보안상 Windows 파일 탐색기를 직접 열 수 없어서, 「마이페이지에서 이 위치 열기」는 해당 프로그램의 마이페이지(작업물 탐색기)를 그 폴더로 열어 줘요. 파일로 꺼내 두려면 마이페이지의 「전체 백업」을 쓰세요.</p>`}
+function render(){
+  const r=route(),v=$('#view');
+  v.innerHTML=r.app?renderApp(r.app,r.folder):renderRoot();
+  document.title=(r.app?A[r.app].name+' · ':'')+'내 작업 허브 | Thaniya Project';
+  setSyncUI();updPending();
+}
+
+/* ───────── 동작 ───────── */
+const view=$('#view');
+view.addEventListener('click',e=>{
+  const r=route();
+  const cr=e.target.closest('.cr[data-f]');if(cr&&!cr.classList.contains('cur')){go(r.app,cr.dataset.f||null);return}
+  if(e.target.closest('[data-mkdir]')){mkdir(r.app,r.folder);return}
+  const dm=e.target.closest('[data-dmenu]');if(dm){e.stopPropagation();dirMenu(dm.closest('.dir').dataset.dir,dm);return}
+  const d=e.target.closest('.dir[data-dir]');if(d){go(r.app,d.dataset.dir);return}
+  const mv=e.target.closest('[data-mv]');if(mv){e.preventDefault();const c=mv.closest('.it');moveUI(c.dataset.app,c.dataset.item,mv);return}
+});
+view.addEventListener('keydown',e=>{const d=e.target.closest('.dir[data-dir]');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(route().app,d.dataset.dir)}});
+view.addEventListener('contextmenu',e=>{const d=e.target.closest('.dir[data-dir]');if(!d)return;e.preventDefault();dirMenu(d.dataset.dir,{x:e.clientX,y:e.clientY})});
+/* 끌어서 옮기기 */
+let drag=null;
+view.addEventListener('dragstart',e=>{const it=e.target.closest('.it'),d=e.target.closest('.dir[data-dir]');
+  if(it){drag={app:it.dataset.app,item:it.dataset.item};it.classList.add('drag')}else if(d)drag={dir:d.dataset.dir};else return;
+  try{e.dataTransfer.setData('text/plain','');e.dataTransfer.effectAllowed='move'}catch(x){}});
+view.addEventListener('dragend',()=>{drag=null;$$('.drag,.drop').forEach(x=>x.classList.remove('drag','drop'))});
+view.addEventListener('dragover',e=>{if(!drag)return;const t=e.target.closest('[data-drop]');if(!t)return;
+  if(drag.app&&drag.app!==route().app)return;e.preventDefault();if(!t.classList.contains('drop')){$$('.drop').forEach(x=>x.classList.remove('drop'));t.classList.add('drop')}});
+view.addEventListener('dragleave',e=>{const t=e.target.closest('[data-drop]');if(t&&!t.contains(e.relatedTarget))t.classList.remove('drop')});
+view.addEventListener('drop',e=>{if(!drag)return;const t=e.target.closest('[data-drop]');if(!t)return;e.preventDefault();$$('.drop').forEach(x=>x.classList.remove('drop'));
+  const to=t.dataset.drop||null,d=drag;drag=null;
+  if(d.item)moveItem(d.app,d.item,to);else if(d.dir&&d.dir!==to)moveDir(d.dir,to)});
+
+function name(fid){return(TR.folderById(ST,fid)||{}).name||''}
+function moveItem(app,item,to){const before=ops.length;addOps([{op:'mv',app,item,folder:to}]);if(ops.length>before)toast(`${to?'"'+name(to)+'"(으)로':'맨 위로'} 옮겼어요 · 「지금 적용」을 누르면 프로그램에도 반영돼요`,3000)}
+function moveDir(id,to){const before=ops.length;addOps([{op:'mvdir',id,parent:to}]);if(ops.length===before)toast('그 폴더로는 옮길 수 없어요')}
+async function mkdir(app,parent){const n=await ask({title:'새 폴더',text:`${parent?'"'+name(parent)+'" 안에':A[app].short+' 맨 위에'} 폴더를 만들어요.`,input:true,value:'새 폴더',ok:'만들기'});
+  if(!n)return null;const id=TR.uid();addOps([{op:'mkdir',id,app,parent,name:n}]);toast(`"${n}" 폴더를 만들었어요`);return id}
+function folderList(app,ex,cur){const st=ST,exs=ex?[ex,...TR.descendants(st,ex)]:[],rows=[];
+  const walk=(p,d)=>TR.children(st,app,p).forEach(f=>{if(exs.includes(f.id))return;rows.push({f,d});walk(f.id,d+1)});walk(null,0);
+  return `<h4>어디로 옮길까요?</h4><button data-v=""${cur===null?' disabled':''}><span class="f" style="opacity:.5"></span>${esc(A[app].short)} 전체 (맨 위)</button>`+
+    rows.map(r=>`<button data-v="${esc(r.f.id)}" style="padding-left:${10+r.d*16}px"${cur===r.f.id?' disabled':''}><span class="f"></span>${esc(r.f.name)}</button>`).join('')+`<hr><button data-v="__new">${IC.folderPlus}새 폴더 만들어 옮기기</button>`}
+function moveUI(app,item,anchor){const it=ST.items.find(i=>i.app===app&&i.id===item);if(!it)return;
+  pop(anchor,folderList(app,null,it.folder||null),async v=>{if(v==='__new'){const id=await mkdir(app,route().folder);if(id)moveItem(app,item,id);return}moveItem(app,item,v||null)},vars(app))}
+function dirMenu(id,anchor){const f=TR.folderById(ST,id);if(!f)return;const k=f.app;
+  pop(anchor,`<h4>${esc(f.name)}</h4><button data-v="open">${IC.folder}열기</button><button data-v="my">${IC.explorer}마이페이지에서 열기</button><button data-v="ren">${IC.edit}이름 바꾸기</button><button data-v="mv">${IC.mv}다른 폴더로 옮기기</button>${f.parent?`<button data-v="up">${IC.up}한 단계 위로</button>`:''}<hr><button data-v="del" class="dg">${IC.trash}폴더 삭제</button>`,async v=>{
+    if(v==='open')go(k,id);
+    if(v==='my')window.open(myUrl(k,{folder:id}),'_blank','noopener');
+    if(v==='ren'){const n=await ask({title:'폴더 이름 바꾸기',input:true,value:f.name,ok:'바꾸기'});if(n)addOps([{op:'rename',id,name:n}])}
+    if(v==='up')moveDir(id,(TR.folderById(ST,f.parent)||{}).parent||null);
+    if(v==='mv')pop(anchor.getBoundingClientRect?anchor:$('.dirs'),folderList(k,id,f.parent||null),t=>{if(t!=='__new')moveDir(id,t||null)},vars(k));
+    if(v==='del'){const n=TR.countDeep(ST,k,id);const ok=await ask({title:`"${f.name}" 폴더를 지울까요?`,text:n?`안의 ${A[k].unit} ${n}개와 하위 폴더는 지워지지 않고 한 단계 위로 옮겨져요.`:'빈 폴더예요.',ok:'폴더 삭제',danger:true});
+      if(ok){addOps([{op:'rmdir',id}]);if(route().folder===id)go(k,f.parent||null)}}
+  },vars(k))}
+
+/* 다른 탭에서 동기화하면 따라가요 */
+addEventListener('storage',e=>{if(e.key===SK||e.key===OK){try{snap=JSON.parse(localStorage.getItem(SK)||'null');ops=JSON.parse(localStorage.getItem(OK)||'[]')||[]}catch(x){}ST=state();render()}});
+/* 같은 주소에서 열렸으면(로컬 테스트 등) 바로 읽어요 */
+if(location.origin===BRIDGE_ORIGIN&&!snap)sync();
+setInterval(setSyncUI,60000);
+render();
+</script>
+</body>
+</html>
