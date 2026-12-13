@@ -345,6 +345,11 @@ h1.wordmark .line2 {
 .app:hover, .app:focus-visible { transform: translateY(-4px); border-color: rgba(245, 185, 11, 0.5); background: rgba(245, 185, 11, 0.08); }
 .app img { width: 60px; height: 60px; border-radius: 22%; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8); transition: transform .3s var(--ease); }
 .app:hover img { transform: scale(1.06) rotate(-3deg); }
+.app-cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.app-cell .app { flex: 1; }
+.app-copy { min-height: 40px; border-radius: 999px; border: 1px solid rgba(245, 185, 11, 0.35); background: rgba(245, 185, 11, 0.06); color: var(--gold); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.app-copy:hover { background: rgba(245, 185, 11, 0.16); }
+.app-copy:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .app b { font-size: 16px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .app b svg { width: 16px; height: 16px; color: var(--gold); flex: none; transition: transform .25s var(--ease); }
 .app:hover b svg { transform: translate(3px, -3px); }
@@ -1003,7 +1008,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     games: {
       title: "게임", sub: "브라우저에서 바로 플레이하는 게임", meta: "게임 1개", soon: false,
       apps: [
-        { name: "벨레스타 연대기", desc: "확률과 통계 문제로 길을 여는 탑다운 RPG. 표지판을 모으고, 편향단을 물리치고, 동서남북의 던전을 돌파해 보세요", url: "https://architect0509.github.io/Probability-and-Statistics-Hub/game/index.html", host: "architect0509.github.io/Probability-and-Statistics-Hub/game", icon: "assets/game-belesta.png" }
+        { name: "벨레스타 연대기", desc: "확률과 통계 문제로 길을 여는 탑다운 RPG. 표지판을 모으고, 편향단을 물리치고, 동서남북의 던전을 돌파해 보세요", url: "https://architect0509.github.io/Probability-and-Statistics-Hub/game/index.html", host: "architect0509.github.io/Probability-and-Statistics-Hub/game", icon: "assets/game-belesta.png?v=2", share: "https://thaniya.co.kr/belesta/" }
       ]
     },
     tools: {
@@ -1200,9 +1205,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       return;
     }
     body.innerHTML = '<div class="apps">' + f.apps.map(function (a) {
-      return '<a class="app" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' +
+      var card = '<a class="app" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' +
         '<img src="' + a.icon + '" alt="">' +
-        '<b><span class="nm-wrap">' + a.name + (a.beta ? '<span class="beta">BETA</span>' : "") + "</span>" + ARROW + "</b><p>" + a.desc + "</p><code>" + a.host + "</code></a>";
+        '<b><span class="nm-wrap">' + a.name + (a.beta ? '<span class="beta">BETA</span>' : "") + "</span>" + ARROW + "</b><p>" + a.desc + "</p><code>" + (a.share ? a.share.replace(/^https:\/\/|\/$/g, "") : a.host) + "</code></a>";
+      return a.share ? '<div class="app-cell">' + card + '<button type="button" class="app-copy" data-link="' + a.share + '" aria-live="polite">바로가기 링크 복사</button></div>' : card;
     }).join("") + "</div>" + (key === "tools" ? '<div class="sheet-foot"><span>Pixel-meow · Animation · Engine · SoundLab에서 만든 작업물은 한곳에서 관리해요</span><a href="hub.html">내 작업 허브 열기 →</a></div>' : "");
   }
   function transformFrom(tile) {
@@ -1275,6 +1281,29 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       sec.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { openFolder("tools", t); }, 650);
     } else { openFolder("tools", t); }
+  });
+
+  /* copy game shortcut link */
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest(".app-copy");
+    if (!b) return;
+    var text = b.getAttribute("data-link");
+    function done(label) {
+      b.textContent = label;
+      clearTimeout(b.timer);
+      b.timer = setTimeout(function () { b.textContent = "바로가기 링크 복사"; }, 1800);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+      b.focus();
+      if (ok) done("복사했어요"); else window.prompt("아래 링크를 복사해 주세요", text);
+    }
+    try { navigator.clipboard.writeText(text).then(function () { done("복사했어요"); }, fallback); } catch (err) { fallback(); }
   });
 
   /* copy e-mail */
