@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>벨레스타 연대기 소개 | Thaniya Project</title>
+<meta name="description" content="동전이 옆으로 서고 분수가 거꾸로 흐르는 도시. 조금 이상한 이웃들과 함께 사라진 균형을 찾아 나서는 탑다운 도트 RPG, 벨레스타 연대기.">
+<link rel="canonical" href="https://thaniya.co.kr/belesta/about.html">
+<meta name="theme-color" content="#17142a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thaniya Project">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="벨레스타 연대기">
+<meta property="og:description" content="모든 것이 조금씩 어긋난 도시에서 시작하는 탑다운 도트 RPG">
+<meta property="og:url" content="https://thaniya.co.kr/belesta/about.html">
+<meta property="og:image" content="https://thaniya.co.kr/assets/belesta/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/game-belesta.png?v=2">
+<link rel="preload" as="image" href="../assets/belesta/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@700&display=swap">
+<style>
+/* 색은 모두 게임 화면에서 가져왔다: 밤하늘 · 눈 · 양피지 · 카펫 · 가로등 */
+@font-face { font-family: "Galmuri11"; src: url("../assets/fonts/Galmuri11-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --night: #17142a; --night-2: #211c3a; --night-line: #3b3560;
+  --snow: #dedbea; --snow-ink: #2a2342; --snow-soft: #564e72;
+  --paper-edge: #efbd85; --bark: #2c1b2b;
+  --lamp: #ffd45c; --ink: #f3efff; --soft: #b9b2d6;
+  --title: "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+  --pixel: "Galmuri11", "IBM Plex Sans KR", sans-serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 17px/1.75 var(--body); word-break: keep-all; overflow-wrap: break-word; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+h2 { font: 700 clamp(28px, 4.4vw, 46px)/1.3 var(--title); letter-spacing: -.02em; text-wrap: balance; }
+h3 { font: 700 18px/1.5 var(--pixel); }
+section { position: relative; }
+
+/* 게임 창처럼 모서리가 한 칸씩 깎인 단추 */
+.key { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 0; cursor: pointer; text-decoration: none; font: 700 17px/1.3 var(--pixel);
+  color: var(--bark); background: var(--lamp); box-shadow: 0 -4px 0 var(--bark), 0 4px 0 var(--bark), -4px 0 0 var(--bark), 4px 0 0 var(--bark), inset 0 -4px 0 #d99a2b; margin: 4px; }
+.key:hover { background: #ffe28d; }
+.key:active { transform: translateY(2px); box-shadow: 0 -4px 0 var(--bark), 0 4px 0 var(--bark), -4px 0 0 var(--bark), 4px 0 0 var(--bark), inset 0 4px 0 #d99a2b; }
+.keys { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* 첫 화면: 게임 컷신 */
+.bar { position: absolute; inset: 0 0 auto; z-index: 3; background: #000; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px/1 var(--pixel); text-decoration: none; }
+.bar a:hover { color: var(--lamp); }
+.scene { position: relative; min-height: min(860px, 100svh); padding-top: 56px; display: flex; align-items: flex-end; overflow: hidden; background: #000; }
+.scene .art { position: absolute; inset: 56px 0 0; width: 100%; height: calc(100% - 56px); object-fit: cover; object-position: 30% 40%; image-rendering: pixelated; }
+.scene canvas { position: absolute; inset: 56px 0 0; width: 100%; height: calc(100% - 56px); pointer-events: none; image-rendering: pixelated; }
+.scene::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(16, 13, 32, .82) 48%, var(--night)); pointer-events: none; }
+.scene .wrap { position: relative; z-index: 2; padding-block: 0 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+.scene h1 { grid-column: 1 / -1; margin-bottom: -10px; font: 700 clamp(46px, 7.6vw, 92px)/1.1 var(--title); letter-spacing: -.03em; color: #fffaf0; text-shadow: 0 3px 18px rgba(16, 13, 32, .7); }
+.scene p { font-size: clamp(17px, 2vw, 21px); line-height: 1.6; max-width: 30em; }
+
+/* 구역이 바뀌는 자리: 눈밭 경계처럼 계단 모양 */
+.edge { position: absolute; left: 0; right: 0; bottom: 100%; height: 32px; margin-bottom: -1px; background: inherit; pointer-events: none; z-index: 2;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M0 32V16H24V8H64V16H88V24H136V16H152V0H200V8H224V24H256V16H296V24H320V32Z'/%3E%3C/svg%3E") repeat-x bottom left / 320px 32px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M0 32V16H24V8H64V16H88V24H136V16H152V0H200V8H224V24H256V16H296V24H320V32Z'/%3E%3C/svg%3E") repeat-x bottom left / 320px 32px; }
+
+/* 캡처 화면 */
+.shot { display: block; width: 100%; padding: 0; border: 0; background: var(--bark); cursor: zoom-in; box-shadow: 0 0 0 4px var(--bark), 0 0 0 7px var(--paper-edge), 0 0 0 11px var(--bark); }
+.shot img { width: 100%; }
+figcaption { margin-top: 24px; }
+figcaption p { margin-top: 4px; color: var(--soft); font-size: 16px; }
+
+/* 이야기 */
+.world { background: var(--snow); color: var(--snow-ink); padding-block: 88px 120px; }
+.world .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px 64px; align-items: center; }
+.world .top p { margin-top: 20px; }
+.seals { list-style: none; margin-top: 80px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.seals li { border-top: 4px solid var(--snow-ink); padding-top: 18px; }
+.seals q { display: block; margin-top: 14px; quotes: "“" "”"; font-family: var(--title); font-weight: 700; font-size: 19px; line-height: 1.6; text-indent: -.5em; padding-left: .5em; }
+.seals cite { display: block; margin-top: 6px; font-style: normal; font-size: 15px; color: var(--snow-soft); }
+
+/* 성내의 하루 */
+.day { background: var(--night); padding-block: 88px 120px; }
+.day .grid { margin-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 44px; align-items: start; }
+.day figure:nth-child(1) { grid-column: 1 / -1; }
+.day figure:nth-child(2) { grid-column: span 7; } .day figure:nth-child(3) { grid-column: span 5; }
+.day figure:nth-child(4) { grid-column: span 5; } .day figure:nth-child(5) { grid-column: span 7; }
+
+/* 환각의 날 */
+.red { background: #2e0b14; padding-block: 88px 120px; }
+.red .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 44px 56px; align-items: center; }
+.red .shot { box-shadow: 0 0 0 4px #16040a, 0 0 0 7px #c4676c, 0 0 0 11px #16040a; }
+.red p { margin-top: 18px; color: #edc4c2; }
+.red cite { font-style: normal; font-size: 15px; }
+
+/* 캐릭터 */
+.hero-pick { background: var(--night-2); padding-block: 88px 120px; }
+.hero-pick .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 44px 56px; align-items: center; }
+.hero-pick p { margin-top: 18px; color: var(--soft); }
+
+/* 시작 */
+.go { background: var(--snow); color: var(--snow-ink); padding-block: 88px 96px; }
+.go .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px 72px; align-items: start; }
+.go p { margin-top: 16px; } .go .keys { margin-top: 30px; }
+.go dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 22px; align-items: baseline; }
+.go dt { font: 700 15px/1.7 var(--pixel); white-space: nowrap; } .go dd { color: var(--snow-soft); font-size: 16px; }
+.go :focus-visible, .world :focus-visible { outline-color: #a3372f; }
+kbd { font: 700 14px/1 var(--pixel); display: inline-block; padding: 5px 7px 7px; background: #fff; color: var(--snow-ink); box-shadow: inset 0 0 0 2px var(--snow-ink), inset 0 -4px 0 #a9a2c6; }
+footer { background: #100d20; color: var(--soft); font-size: 14px; padding-block: 28px calc(28px + env(safe-area-inset-bottom)); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; } footer span { align-self: center; }
+
+dialog { border: 0; padding: 0; background: none; max-width: min(1220px, 96vw); max-height: 94vh; }
+dialog::backdrop { background: rgba(10, 8, 22, .9); }
+dialog img { width: auto; max-width: 100%; max-height: calc(94vh - 72px); margin-inline: auto; }
+dialog .key { display: flex; margin: 14px auto 6px; min-height: 44px; padding-block: 8px; }
+
+@media (max-width: 820px) {
+  .scene .wrap, .world .top, .hero-pick .wrap, .go .wrap, .red .wrap { grid-template-columns: minmax(0, 1fr); }
+  .scene .art { object-position: 23% 40%; }
+  .seals { grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+  .day .grid { gap: 48px 0; }
+  .day .grid figure:nth-child(n) { grid-column: 1 / -1; }
+  .world, .day, .red, .hero-pick { padding-block: 64px 96px; } .go { padding-block: 64px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .scene .wrap { padding-bottom: 60px; }
+  .keys .key { flex: 1 1 auto; }
+  .shot { width: calc(100% - 16px); margin-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scene canvas { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a href="../index.html">← Thaniya Project</a>
+  <a href="https://architect0509.github.io/University-Mathematics/game/play.html">게임 시작</a>
+</div></header>
+
+<main>
+<section class="scene">
+  <img class="art" src="../assets/belesta/hero.webp" width="939" height="446" alt="눈 내리는 밤, 가로등이 켜진 벨레스타 성내에서 주인공과 고양이가 다리 밑 징수원 크루크와 마주 선 장면">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>벨레스타 연대기</h1>
+    <p>모든 것이 조금씩 어긋난 도시에서 시작하는 탑다운 도트 RPG.<br>지금 챕터 1 ‘흔들리는 분포’를 플레이할 수 있어요.</p>
+    <div class="keys">
+      <a class="key" href="https://architect0509.github.io/University-Mathematics/game/play.html">게임 시작</a>
+    </div>
+  </div>
+</section>
+
+<section class="world"><div class="edge"></div><div class="wrap">
+  <div class="top">
+    <div>
+      <h2>석 달 전부터 도시가 어긋나기 시작했다</h2>
+      <p>벨레스타는 둥근 성벽 안에 붉은 지붕이 빽빽한 학원도시예요. 그런데 요즘은 분수가 거꾸로 흐르고, 동전이 옆으로 서고, 빵집 오븐이 하루는 생빵을, 하루는 숯을 내놓습니다. 사람들은 이 일을 ‘대분산’이라고 불러요.</p>
+      <p>원인이 잠든 미궁의 문을 열려면 세 학파의 인장이 모두 필요합니다. 문제는 세 학파가 서로 별로 안 친하다는 것.</p>
+    </div>
+    <button class="shot" type="button"><img src="../assets/belesta/title.webp" width="1217" height="741" loading="lazy" alt="벨레스타 연대기 타이틀 화면. 눈 쌓인 광장에 분수와 칙령 게시판, 주민들이 보인다"></button>
+  </div>
+  <ul class="seals">
+    <li><h3>추정의 탑</h3><q>들어와. 문 닫고. 별이 도망가.</q><cite>에스티마</cite></li>
+    <li><h3>검정 재판소</h3><q>피고 ‘동전’은 앞면만 내놓은 혐의로 기소되었다!</q><cite>하이포</cite></li>
+    <li><h3>범주 상회</h3><q>…그럼 그건 사과야. 분류는 절대적이니까.</q><cite>카테고리아, ‘사과’ 서랍에 들어간 고양이를 보며</cite></li>
+  </ul>
+</div></section>
+
+<section class="day"><div class="edge"></div><div class="wrap">
+  <h2>조금 이상한 이웃들이 사는 곳</h2>
+  <div class="grid">
+    <figure><button class="shot" type="button"><img src="../assets/belesta/town.webp" width="1215" height="735" loading="lazy" alt="저녁 무렵의 벨레스타 성내. 대온천, 학당, 선술집이 보이고 주인공 옆에 고양이가 있다"></button>
+      <figcaption><h3>벨레스타 성내</h3><p>해가 지면 가로등이 켜져요. 대온천과 학당, 선술집을 걸어서 드나들고, 반짝이는 길을 따라가면 다음 퀘스트가 나옵니다.</p></figcaption></figure>
+    <figure><button class="shot" type="button"><img src="../assets/belesta/bridge.webp" width="1219" height="628" loading="lazy" alt="컷신 화면. 다리 밑 징수원 크루크가 '가진 거 없으면 그냥 가. 사실 이 다리 시청 거야.'라고 말한다"></button>
+      <figcaption><h3>다리 밑 징수원 크루크</h3><p>지나는 사람마다 통행료를 걷지만, 다리는 사실 시청 소유입니다.</p></figcaption></figure>
+    <figure><button class="shot" type="button"><img src="../assets/belesta/memory.webp" width="1215" height="731" loading="lazy" alt="회상 장면. 노란 머리의 제이가 광장에서 비둘기와 마주 보고 있다"></button>
+      <figcaption><h3>회상 앨범</h3><p>제이는 첫 구독자가 비둘기라는 걸 아직 몰라요. 이렇게 스쳐 간 장면은 앨범에 남아 언제든 다시 볼 수 있어요.</p></figcaption></figure>
+    <figure><button class="shot" type="button"><img src="../assets/belesta/room.webp" width="1220" height="735" loading="lazy" alt="여관 2층 내 방. 벽난로와 침대, 옷장, 붉은 카펫이 있다"></button>
+      <figcaption><h3>여관 2층, 내 방</h3><p>벽난로 앞에서 하루를 마치고, 옷장에서 옷을 갈아입어요.</p></figcaption></figure>
+    <figure><button class="shot" type="button"><img src="../assets/belesta/phone.webp" width="1206" height="732" loading="lazy" alt="벨폰의 BELLA-net 화면. 브루노의 야간 순찰 게시물에 댓글이 달려 있다"></button>
+      <figcaption><h3>벨폰과 BELLA-net</h3><p>주민들의 게시물에 댓글을 달면 답글이 돌아와요. 브루노는 오늘도 야간 순찰 중입니다.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="red"><div class="edge"></div><div class="wrap">
+  <button class="shot" type="button"><img src="../assets/belesta/redday.webp" width="1215" height="737" loading="lazy" alt="환각의 날. 붉게 물든 벨레스타 성내에 건물이 부서져 있고 '조금만 더 빨랐다면…'이라는 글자가 떠 있다"></button>
+  <div>
+    <h2>어느 아침, 아무도 없다면</h2>
+    <p>건물은 무너져 있고 바닥이 붉습니다. 마을에 떠도는 ‘붉은 날’ 괴담 그대로예요. 이 하루에서 깨어나려면 침대로 돌아가 잠들어야 합니다.</p>
+    <p>“그날 본 걸 말하면 안 된다더구나.”<br><cite>모아 할멈</cite></p>
+  </div>
+</div></section>
+
+<section class="hero-pick"><div class="edge"></div><div class="wrap">
+  <div>
+    <h2>누구로 떠날지는 당신이 정한다</h2>
+    <p>캐릭터마다 이야기가 따로 이어져요. 한 명은 선술집에서, 다른 한 명은 대온천에서 다음 날을 맞이합니다.</p>
+  </div>
+  <button class="shot" type="button"><img src="../assets/belesta/select.webp" width="1221" height="735" loading="lazy" alt="캐릭터 선택 화면. 고양이 귀를 한 캐릭터 세 명과 빈 슬롯이 있다"></button>
+</div></section>
+
+<section class="go"><div class="edge"></div><div class="wrap">
+  <div>
+    <h2>챕터 1 ‘흔들리는 분포’</h2>
+    <p>브라우저에서 바로 시작됩니다. 챕터 2는 준비 중이에요.</p>
+    <div class="keys"><a class="key" href="https://architect0509.github.io/University-Mathematics/game/play.html">게임 시작</a></div>
+  </div>
+  <dl>
+    <dt>조작</dt><dd><kbd>WASD</kbd> 이동 <kbd>E</kbd> 대화 <kbd>Q</kbd> 퀘스트 <kbd>J</kbd> 일기 <kbd>M</kbd> 지도</dd>
+    <dt>휴대폰</dt><dd>가로 화면 전용이에요. 옆으로 눕혀서 플레이해 주세요.</dd>
+    <dt>모드</dt><dd>이야기와 모험만 즐기는 일반 모드도 고를 수 있어요.</dd>
+    <dt>저장</dt><dd>기록은 플레이한 브라우저에만 저장돼요.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a href="../index.html">Thaniya Project 홈으로</a><span>© 2026 Thaniya project. All rights reserved.</span></div></footer>
+
+<dialog id="zoom" aria-label="화면 크게 보기"><img alt=""><button class="key" type="button">닫기</button></dialog>
+
+<script>
+(function () {
+  /* 캡처 크게 보기 */
+  var dlg = document.getElementById("zoom"), big = dlg.querySelector("img");
+  document.querySelectorAll(".shot").forEach(function (s) {
+    var im = s.querySelector("img");
+    s.setAttribute("aria-label", im.alt + " (크게 보기)");
+    s.addEventListener("click", function () { big.src = im.src; big.alt = im.alt; dlg.showModal(); });
+  });
+  dlg.addEventListener("click", function (e) { if (e.target !== big) dlg.close(); });
+
+  /* 첫 화면에 내리는 눈: 보일 때만 그린다 */
+  var cv = document.getElementById("snow"), ctx = cv.getContext("2d"), P = 5, W, H, fl = [], on = false, last = 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function size() {
+    W = cv.width = Math.ceil(cv.clientWidth / P); H = cv.height = Math.ceil(cv.clientHeight / P);
+    fl = []; for (var i = 0, n = Math.round(W * H / 420); i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, v: 5 + Math.random() * 9, d: Math.random() * 3 - 2.4, a: .35 + Math.random() * .6 });
+  }
+  function draw(t) {
+    if (!on) return;
+    requestAnimationFrame(draw);
+    if (t - last < 50) return;
+    var dt = Math.min(.1, (t - last) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#fff";
+    fl.forEach(function (f) {
+      f.y += f.v * dt; f.x += f.d * dt;
+      if (f.y > H) { f.y = -1; f.x = Math.random() * W; } if (f.x < 0) f.x = W;
+      ctx.globalAlpha = f.a; ctx.fillRect(f.x | 0, f.y | 0, 1, 1);
+    });
+  }
+  size(); addEventListener("resize", size);
+  new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(draw); } else on = v; }).observe(cv);
+})();
+</script>
+</body>
+</html>

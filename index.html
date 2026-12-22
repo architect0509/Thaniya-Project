@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="thaniya-intro.js" data-text="THANIYA PROJECT"></script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Thaniya Project | 웹 2D 게임 엔진 Thaniya Engine · 게임 스튜디오</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="thaniya-intro.js" data-text="THANIYA PROJECT"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&text=%EB%B2%A8%EB%A0%88%EC%8A%A4%ED%83%80%20%EC%97%B0%EB%8C%80%EA%B8%B0&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Thaniya Project | 웹 2D 게임 엔진 Thaniya Engine · 게임 스튜디오</title>
 <meta name="description" content="꿈과 환상의 세계로 당신을 인도합니다. Thaniya Project는 설치 없이 브라우저에서 맵 제작부터 C# 스크립트, 플레이 테스트까지 이어지는 2D 게임 엔진 Thaniya Engine을 만들고 있습니다.">
 <link rel="canonical" href="https://thaniya.co.kr/">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
@@ -256,6 +257,26 @@ h1.wordmark .line2 {
 .sheet-foot a { color: var(--gold-hi); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .sheet-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* ---------- 벨레스타 연대기 배너 ---------- */
+.bel { padding-block: 16px 40px; }
+.bel-card { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 340px; padding: clamp(24px, 4vw, 48px); border-radius: 34px; background: #1d1830; box-shadow: 0 50px 100px -50px #000; }
+.bel-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; image-rendering: pixelated; transition: transform .6s var(--ease); }
+.bel-card:hover .bel-art { transform: scale(1.03); }
+.bel-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(23, 20, 42, .95) 22%, rgba(23, 20, 42, .78) 38%, rgba(23, 20, 42, 0) 58%); }
+.bel-text { max-width: 440px; }
+.bel-text h2 { margin: 0; font-family: "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; font-weight: 700; font-size: clamp(36px, 5vw, 54px); line-height: 1.15; letter-spacing: -.03em; color: #fffaf0; }
+.bel-text p { margin: 12px 0 0; color: #ddd7ee; }
+.bel-text .cta { margin-top: 24px; }
+.bel .btn.solid:hover svg { transform: translateX(3px); }
+.bel .btn.ghost { color: #fffaf0; border-color: rgba(255, 250, 240, .5); background: rgba(23, 20, 42, .5); }
+@media (max-width: 960px) {
+  .bel-card { display: block; min-height: 0; padding: 0; border-radius: 28px; }
+  .bel-art { position: static; height: auto; aspect-ratio: 16 / 9; max-height: 340px; object-position: 53% 50%; }
+  .bel-card::before { display: none; }
+  .bel-text { max-width: none; padding: 20px; }
+}
+@media (hover: none) { .bel-card:hover .bel-art { transform: none; } }
+
 /* ---------- services ---------- */
 .services { padding-block: 48px 96px; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 36px; }
@@ -345,11 +366,13 @@ h1.wordmark .line2 {
 .app:hover, .app:focus-visible { transform: translateY(-4px); border-color: rgba(245, 185, 11, 0.5); background: rgba(245, 185, 11, 0.08); }
 .app img { width: 60px; height: 60px; border-radius: 22%; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8); transition: transform .3s var(--ease); }
 .app:hover img { transform: scale(1.06) rotate(-3deg); }
-.app-cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.app-cell .app { flex: 1; }
-.app-copy { min-height: 40px; border-radius: 999px; border: 1px solid rgba(245, 185, 11, 0.35); background: rgba(245, 185, 11, 0.06); color: var(--gold); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.app-cell { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.app-cell .app { flex: 1; padding-bottom: 54px; } /* 아래쪽은 링크 복사 버튼 자리 */
+.app-copy { position: absolute; right: 14px; bottom: 14px; transition: transform .25s var(--ease), background .25s; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(245, 185, 11, 0.35); background: rgba(245, 185, 11, 0.06); color: var(--gold); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.app-copy::after { content: ""; position: absolute; inset: -6px 0; } /* 작아 보여도 누르는 영역은 넉넉하게 */
 .app-copy:hover { background: rgba(245, 185, 11, 0.16); }
 .app-copy:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) { .app-cell:hover .app, .app-cell:hover .app-copy, .app:focus-visible + .app-copy { transform: translateY(-4px); } }
 .app b { font-size: 16px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .app b svg { width: 16px; height: 16px; color: var(--gold); flex: none; transition: transform .25s var(--ease); }
 .app:hover b svg { transform: translate(3px, -3px); }
@@ -729,6 +752,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     </div>
   </section>
 
+  <section class="bel" aria-labelledby="bel-title">
+    <div class="wrap">
+      <div class="bel-card">
+        <img class="bel-art" src="assets/belesta/banner.webp" width="1170" height="354" decoding="async" draggable="false" alt="눈 쌓인 벨레스타 성내를 주인공과 고양이가 걷는 게임 화면">
+        <div class="bel-text">
+          <h2 id="bel-title">벨레스타 연대기</h2>
+          <p>모든 것이 조금씩 어긋난 도시에서 시작하는 탑다운 도트 RPG. 챕터 1 ‘흔들리는 분포’를 지금 플레이할 수 있어요.</p>
+          <div class="cta">
+            <a class="btn solid" href="belesta/about.html">게임 소개 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="btn ghost" href="https://architect0509.github.io/University-Mathematics/game/play.html" target="_blank" rel="noopener noreferrer">바로 플레이</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="services" id="services">
     <div class="wrap">
       <div class="sec-head">
@@ -1008,7 +1047,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     games: {
       title: "게임", sub: "브라우저에서 바로 플레이하는 게임", meta: "게임 1개", soon: false,
       apps: [
-        { name: "벨레스타 연대기", desc: "확률과 통계 문제로 길을 여는 탑다운 RPG. 표지판을 모으고, 편향단을 물리치고, 동서남북의 던전을 돌파해 보세요", url: "https://architect0509.github.io/Probability-and-Statistics-Hub/game/index.html", host: "architect0509.github.io/Probability-and-Statistics-Hub/game", icon: "assets/game-belesta.png?v=2", share: "https://thaniya.co.kr/belesta/" }
+        { name: "벨레스타 연대기", desc: "대학교 수학 문제로 길을 여는 탑다운 RPG. 표지판을 모으고, 편향단을 물리치고, 동서남북의 던전을 돌파해 보세요", url: "https://architect0509.github.io/University-Mathematics/game/play.html", host: "architect0509.github.io/University-Mathematics/game", icon: "assets/game-belesta.png?v=2" }
       ]
     },
     tools: {
@@ -1207,8 +1246,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body.innerHTML = '<div class="apps">' + f.apps.map(function (a) {
       var card = '<a class="app" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' +
         '<img src="' + a.icon + '" alt="">' +
-        '<b><span class="nm-wrap">' + a.name + (a.beta ? '<span class="beta">BETA</span>' : "") + "</span>" + ARROW + "</b><p>" + a.desc + "</p><code>" + (a.share ? a.share.replace(/^https:\/\/|\/$/g, "") : a.host) + "</code></a>";
-      return a.share ? '<div class="app-cell">' + card + '<button type="button" class="app-copy" data-link="' + a.share + '" aria-live="polite">바로가기 링크 복사</button></div>' : card;
+        '<b><span class="nm-wrap">' + a.name + (a.beta ? '<span class="beta">BETA</span>' : "") + "</span>" + ARROW + "</b><p>" + a.desc + "</p><code>" + a.host + "</code></a>";
+      return /^https:\/\/[\w-]+\.github\.io\//.test(a.url) ? '<div class="app-cell">' + card + '<button type="button" class="app-copy" data-link="' + a.url + '" aria-live="polite"><span class="sr">' + a.name + ' 바로가기 </span><span class="app-copy-t">링크 복사</span></button></div>' : card;
     }).join("") + "</div>" + (key === "tools" ? '<div class="sheet-foot"><span>Pixel-meow · Animation · Engine · SoundLab에서 만든 작업물은 한곳에서 관리해요</span><a href="hub.html">내 작업 허브 열기 →</a></div>' : "");
   }
   function transformFrom(tile) {
@@ -1232,7 +1271,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "both" });
       var a = sheet.animate([{ transform: from, opacity: 0.2, borderRadius: "90px" }, { transform: "none", opacity: 1, borderRadius: "34px" }],
         { duration: 460, easing: "cubic-bezier(.2,.9,.25,1.02)", fill: "both" });
-      body.querySelectorAll(".app, .empty").forEach(function (el, i) {
+      body.querySelectorAll(".apps > *, .empty").forEach(function (el, i) {
         el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
           { duration: 380, delay: 200 + i * 70, easing: "ease-out", fill: "backwards" });
       });
@@ -1283,15 +1322,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     } else { openFolder("tools", t); }
   });
 
-  /* copy game shortcut link */
+  /* copy shortcut link */
   body.addEventListener("click", function (e) {
     var b = e.target.closest(".app-copy");
     if (!b) return;
     var text = b.getAttribute("data-link");
     function done(label) {
-      b.textContent = label;
+      var t = b.querySelector(".app-copy-t");
+      t.textContent = label;
       clearTimeout(b.timer);
-      b.timer = setTimeout(function () { b.textContent = "바로가기 링크 복사"; }, 1800);
+      b.timer = setTimeout(function () { t.textContent = "링크 복사"; }, 1800);
     }
     function fallback() {
       var ta = document.createElement("textarea");
